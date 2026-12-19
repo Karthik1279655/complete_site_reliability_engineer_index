@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <title>TechOps Learning Hub — SRE · Monitoring · K8s · E-Commerce · AWS Certs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161B22;
+    --panel:#1D242D;
+    --panel2:#12171E;
+    --term:#0A0E13;
+    --cloud:#EDF1F5;
+    --slate:#8992A0;
+    --hair: rgba(237,241,245,0.09);
+    --green:#5AF78E;
+    --k8s:#326CE5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#0b0e12;
+    font-family:'Inter', sans-serif;
+    color:var(--cloud);
+    min-height:100vh;
+    padding:48px 24px 80px;
+  }
+  .wrap{ max-width:1200px; margin:0 auto; }
+
+  /* ---------- HERO ---------- */
+  .hero{ text-align:center; margin-bottom:48px; position:relative; }
+  .hero .kicker{
+    font-family:'IBM Plex Mono', monospace; color:var(--k8s); font-size:12px;
+    letter-spacing:.2em; text-transform:uppercase;
+    display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:18px;
+  }
+  .hero .kicker::before, .hero .kicker::after{ content:""; width:40px; height:2px; background:var(--k8s); }
+  .hero h1{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:42px; line-height:1.1; }
+  .hero .sub{ font-size:15px; color:var(--slate); margin-top:14px; max-width:680px; margin-left:auto; margin-right:auto; line-height:1.6; }
+  .hero .stats{ display:flex; gap:32px; justify-content:center; margin-top:28px; flex-wrap:wrap; }
+  .hero .stat{ text-align:center; }
+  .hero .stat .num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:28px; color:var(--cloud); }
+  .hero .stat .lbl{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--slate); letter-spacing:.1em; text-transform:uppercase; margin-top:4px; }
+
+  /* ---------- SEARCH ---------- */
+  .search-wrap{ max-width:560px; margin:0 auto 40px; position:relative; }
+  .search{
+    width:100%; background:var(--panel); border:1px solid var(--hair); border-radius:12px;
+    padding:14px 18px 14px 44px; color:var(--cloud); font-family:'Inter',sans-serif; font-size:14px;
+    outline:none; transition:border-color .2s;
+  }
+  .search:focus{ border-color:var(--k8s); }
+  .search::placeholder{ color:var(--slate); }
+  .search-icon{ position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--slate); pointer-events:none; }
+  .search-icon svg{ width:18px; height:18px; stroke:var(--slate); fill:none; stroke-width:2; }
+
+  /* ---------- SECTION CARDS ---------- */
+  .section-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:48px; }
+  @media(max-width:900px){ .section-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:560px){ .section-grid{ grid-template-columns:1fr; } }
+  .sec-card{
+    background:var(--panel); border:1px solid var(--hair); border-radius:14px; padding:24px;
+    text-decoration:none; color:var(--cloud); display:flex; flex-direction:column; gap:10px;
+    position:relative; overflow:hidden; transition:transform .2s, border-color .2s;
+  }
+  .sec-card:hover{ transform:translateY(-3px); border-color:var(--accent); }
+  .sec-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .sec-card .icon{ width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:color-mix(in srgb, var(--accent) 15%, var(--panel2)); border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  .sec-card .icon svg{ width:22px; height:22px; stroke:var(--accent); fill:none; stroke-width:1.8; }
+  .sec-card h3{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; margin-top:4px; }
+  .sec-card .desc{ font-size:12px; color:var(--slate); line-height:1.5; }
+  .sec-card .meta{ display:flex; gap:12px; margin-top:auto; padding-top:12px; }
+  .sec-card .meta .tag{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--accent);
+    background:color-mix(in srgb, var(--accent) 12%, var(--panel2)); padding:4px 8px; border-radius:6px; }
+
+  /* ---------- TOPIC GRID ---------- */
+  .topic-section{ margin-bottom:40px; }
+  .topic-section .sec-head{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .topic-section .sec-head .dot{ width:12px; height:12px; border-radius:4px; flex:none; }
+  .topic-section .sec-head h2{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:18px; }
+  .topic-section .sec-head .count{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate); }
+  .topic-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
+  .topic-item{
+    display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--hair);
+    border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--cloud);
+    transition:border-color .2s, background .2s; font-size:13px;
+  }
+  .topic-item:hover{ border-color:var(--accent); background:var(--panel2); }
+  .topic-item .num{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--accent); flex:none; width:22px; }
+  .topic-item .txt{ flex:1; line-height:1.35; }
+  .topic-item .cat-badge{ font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--panel2)); padding:3px 7px; border-radius:5px; flex:none; }
+
+  .no-results{ text-align:center; color:var(--slate); font-size:14px; padding:40px; display:none; }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ text-align:center; margin-top:60px; padding-top:24px; border-top:1px solid var(--hair); }
+  .footer p{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--slate); letter-spacing:.06em; }
+  .footer a{ color:var(--k8s); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="kicker">TechOps Learning Hub</div>
+    <h1>SRE · Monitoring · K8s · E-Commerce · AWS Certs</h1>
+    <div class="sub">A complete poster-style reference series covering SRE fundamentals, observability tooling, Kubernetes operations, AKS/database ops, monitoring types, real-world e-commerce user journey observability, AWS certification prep (Cloud Practitioner + SAA-C03), DR planning & strategy, and EC2 cost models — each topic as a printable poster page.</div>
+    <div class="stats">
+      <div class="stat"><div class="num">10</div><div class="lbl">Sections</div></div>
+      <div class="stat"><div class="num">194</div><div class="lbl">Topic Pages</div></div>
+      <div class="stat"><div class="num">48</div><div class="lbl">Categories</div></div>
+      <div class="stat"><div class="num">13</div><div class="lbl">HTML Files</div></div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+    <input class="search" id="search" type="text" placeholder="Search all 194 topics..." />
+  </div>
+
+  <!-- SECTION CARDS -->
+  <div class="section-grid" id="sectionGrid"></div>
+
+  <!-- TOPIC GRID -->
+  <div id="topicSections"></div>
+  <div class="no-results" id="noResults">No topics found. Try a different search term.</div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>TechOps Learning Hub · SRE · Monitoring · K8s · E-Commerce Observability · AWS Cert Prep · <a href="k8s-troubleshooting-guide.html">K8s Troubleshooting Guide</a> · <a href="aws-cert-hub.html">AWS Cert Hub</a></p>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  shield:`<path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/>`,
+  chart:`<path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-5"/>`,
+  cube:`<path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/>`,
+  tool:`<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2-2 2.8-2.8Z"/>`,
+  server:`<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>`,
+  layers:`<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/>`,
+  cart:`<circle cx="9" cy="21" r="1.5"/><circle cx="18" cy="21" r="1.5"/><path d="M2 3h3l2.6 13.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/>`,
+};
+
+const SECTIONS = [
+  { id:'sre-fundamentals', title:'SRE Fundamentals', icon:'shield', accent:'#326CE5', accent2:'#6366F1',
+    desc:'SLI/SLO/SLA, incident response, reliability patterns, capacity planning, change management.',
+    pages:19, topics:18 },
+  { id:'monitoring-observability', title:'Monitoring & Observability', icon:'chart', accent:'#00B8A9', accent2:'#06B6D4',
+    desc:'USE/RED methods, Four Golden Signals, alerting, logging, tracing, dashboards, synthetic monitoring.',
+    pages:19, topics:18 },
+  { id:'k8s-learning', title:'Kubernetes Learning', icon:'cube', accent:'#F4A300', accent2:'#F97316',
+    desc:'Core concepts, workloads, networking, storage, security, operations — full K8s learning path.',
+    pages:25, topics:24 },
+  { id:'observability-tooling', title:'Observability Tooling', icon:'tool', accent:'#1496E2', accent2:'#7C4DFF',
+    desc:'Dynatrace, Prometheus, Grafana, Fluentd/Fluent Bit, OpenSearch — tool-specific deep dives.',
+    pages:21, topics:20 },
+  { id:'aks-db-operations', title:'AKS & Database Operations', icon:'server', accent:'#EF4444', accent2:'#DC2626',
+    desc:'AKS cluster ops, AKS networking, database monitoring, DB metrics, AKS+DB integration issues.',
+    pages:19, topics:18 },
+  { id:'types-of-monitoring', title:'Types of Monitoring', icon:'layers', accent:'#7C4DFF', accent2:'#A855F7',
+    desc:'Infrastructure, application, business/SLI, and security/compliance monitoring fundamentals.',
+    pages:17, topics:16 },
+  { id:'ecommerce-sre-journey', title:'E-Commerce SRE Journey', icon:'cart', accent:'#EC4899', accent2:'#F43F5E',
+    desc:'End-to-end e-commerce user journey: browse → search → cart → checkout → payment → fulfillment.',
+    pages:21, topics:20 },
+  { id:'aws-cert-hub', title:'AWS Certification Prep', icon:'shield', accent:'#FF9900', accent2:'#FFB84D',
+    desc:'Cloud Practitioner (CLF-C02) and Solutions Architect Associate (SAA-C03) — exam topics, architecture patterns, CLI commands.',
+    pages:34, topics:32 },
+  { id:'dr-planning-strategy', title:'DR Planning & Strategy', icon:'shield', accent:'#EF4444', accent2:'#DC2626',
+    desc:'DR planning for EC2, ECS, DB — RTO/RPO, AZ-level vs Region-level, Multi-AZ, cross-region, Aurora Global, Route 53 failover, automated failover.',
+    pages:14, topics:13 },
+  { id:'ec2-cost-models', title:'EC2 Cost Models', icon:'server', accent:'#2ECC71', accent2:'#27AE60',
+    desc:'On-Demand, Reserved Instances, Savings Plans, Spot Instances, right-sizing, Compute Optimizer, cost monitoring, EC2 vs Fargate vs Lambda.',
+    pages:13, topics:12 },
+];
+
+const ALL_TOPICS = [
+  // SRE Fundamentals
+  {section:'sre-fundamentals', cat:'SLI/SLO/SLA', accent:'#326CE5', title:'SLI Design & Selection'},
+  {section:'sre-fundamentals', cat:'SLI/SLO/SLA', accent:'#4A6CF7', title:'SLO Burn Rate & Error Budgets'},
+  {section:'sre-fundamentals', cat:'SLI/SLO/SLA', accent:'#5B8DEF', title:'SLA Compliance Tracking'},
+  {section:'sre-fundamentals', cat:'SLI/SLO/SLA', accent:'#6B9BE8', title:'Error Budget Policy & Governance'},
+  {section:'sre-fundamentals', cat:'Incident Response', accent:'#7B6DF7', title:'Incident Severity & Escalation'},
+  {section:'sre-fundamentals', cat:'Incident Response', accent:'#8B5CF6', title:'On-Call Rotations & Paging'},
+  {section:'sre-fundamentals', cat:'Incident Response', accent:'#9333EA', title:'Blameless Postmortems'},
+  {section:'sre-fundamentals', cat:'Incident Response', accent:'#A855F7', title:'Incident Command & Comms'},
+  {section:'sre-fundamentals', cat:'Reliability Patterns', accent:'#6366F1', title:'Graceful Degradation'},
+  {section:'sre-fundamentals', cat:'Reliability Patterns', accent:'#4F46E5', title:'Circuit Breakers & Bulkheads'},
+  {section:'sre-fundamentals', cat:'Reliability Patterns', accent:'#3B82F6', title:'Rate Limiting & Backpressure'},
+  {section:'sre-fundamentals', cat:'Reliability Patterns', accent:'#2563EB', title:'Chaos Engineering'},
+  {section:'sre-fundamentals', cat:'Capacity & Performance', accent:'#326CE5', title:'Capacity Planning'},
+  {section:'sre-fundamentals', cat:'Capacity & Performance', accent:'#4A6CF7', title:'Load Testing Strategy'},
+  {section:'sre-fundamentals', cat:'Capacity & Performance', accent:'#5B8DEF', title:'Performance Baselines'},
+  {section:'sre-fundamentals', cat:'Capacity & Performance', accent:'#6B9BE8', title:'Autoscaling Design'},
+  {section:'sre-fundamentals', cat:'Change Management', accent:'#4CAF50', title:'Progressive Delivery (Canary/Blue-Green)'},
+  {section:'sre-fundamentals', cat:'Change Management', accent:'#22C55E', title:'Rollback Strategy & Deployment Safety'},
+
+  // Monitoring & Observability
+  {section:'monitoring-observability', cat:'Metrics', accent:'#00B8A9', title:'USE Method (Utilization/Saturation/Errors)'},
+  {section:'monitoring-observability', cat:'Metrics', accent:'#06B6D4', title:'RED Method (Rate/Errors/Duration)'},
+  {section:'monitoring-observability', cat:'Metrics', accent:'#0891B2', title:'Four Golden Signals'},
+  {section:'monitoring-observability', cat:'Metrics', accent:'#0E7490', title:'Custom Business Metrics'},
+  {section:'monitoring-observability', cat:'Alerting', accent:'#FF6B6B', title:'Alert Fatigue & Noise Reduction'},
+  {section:'monitoring-observability', cat:'Alerting', accent:'#EF4444', title:'Multi-Window Multi-Burn-Rate Alerts'},
+  {section:'monitoring-observability', cat:'Alerting', accent:'#DC2626', title:'Runbook-Driven Alerts'},
+  {section:'monitoring-observability', cat:'Alerting', accent:'#B91C1C', title:'Alert Routing & Escalation Policies'},
+  {section:'monitoring-observability', cat:'Logging', accent:'#14B8A6', title:'Structured Logging Standards'},
+  {section:'monitoring-observability', cat:'Logging', accent:'#10B981', title:'Log Aggregation Architecture'},
+  {section:'monitoring-observability', cat:'Logging', accent:'#22C55E', title:'Log Retention & Cost'},
+  {section:'monitoring-observability', cat:'Logging', accent:'#84CC16', title:'Correlation IDs & Tracing Context'},
+  {section:'monitoring-observability', cat:'Tracing', accent:'#326CE5', title:'Distributed Tracing with OpenTelemetry'},
+  {section:'monitoring-observability', cat:'Tracing', accent:'#4F46E5', title:'Span Analysis & Latency'},
+  {section:'monitoring-observability', cat:'Tracing', accent:'#6366F1', title:'Service Mesh Observability'},
+  {section:'monitoring-observability', cat:'Dashboards', accent:'#F4A300', title:'Dashboard Design Principles'},
+  {section:'monitoring-observability', cat:'Dashboards', accent:'#FAB820', title:'SLO Dashboards & Burn Rate Boards'},
+  {section:'monitoring-observability', cat:'Synthetic', accent:'#4CAF50', title:'Probes, Health Checks & Uptime Monitoring'},
+
+  // K8s Learning
+  {section:'k8s-learning', cat:'Core Concepts', accent:'#326CE5', title:'K8s Architecture & Components'},
+  {section:'k8s-learning', cat:'Core Concepts', accent:'#4A6CF7', title:'Pod Lifecycle & Phases'},
+  {section:'k8s-learning', cat:'Core Concepts', accent:'#5B8DEF', title:'Namespaces & Resource Quotas'},
+  {section:'k8s-learning', cat:'Core Concepts', accent:'#6B9BE8', title:'Labels, Selectors & Annotations'},
+  {section:'k8s-learning', cat:'Workloads', accent:'#00B8A9', title:'Deployments & ReplicaSets'},
+  {section:'k8s-learning', cat:'Workloads', accent:'#06B6D4', title:'StatefulSets'},
+  {section:'k8s-learning', cat:'Workloads', accent:'#0891B2', title:'DaemonSets & Jobs/CronJobs'},
+  {section:'k8s-learning', cat:'Workloads', accent:'#0E7490', title:'Pod Disruption Budgets'},
+  {section:'k8s-learning', cat:'Networking', accent:'#7C4DFF', title:'Services (ClusterIP/NodePort/LB)'},
+  {section:'k8s-learning', cat:'Networking', accent:'#8B5CF6', title:'Ingress & Ingress Controllers'},
+  {section:'k8s-learning', cat:'Networking', accent:'#9333EA', title:'DNS (CoreDNS) & Service Discovery'},
+  {section:'k8s-learning', cat:'Networking', accent:'#A855F7', title:'Network Policies & CNI'},
+  {section:'k8s-learning', cat:'Storage', accent:'#F4A300', title:'PV/PVC/StorageClass'},
+  {section:'k8s-learning', cat:'Storage', accent:'#FAB820', title:'CSI Drivers'},
+  {section:'k8s-learning', cat:'Storage', accent:'#F59E0B', title:'Stateful Workloads & Volume Claims'},
+  {section:'k8s-learning', cat:'Security', accent:'#FF6B6B', title:'RBAC (Roles/ClusterRoles/Bindings)'},
+  {section:'k8s-learning', cat:'Security', accent:'#EF4444', title:'Service Accounts & Pod Identity'},
+  {section:'k8s-learning', cat:'Security', accent:'#DC2626', title:'Secrets Management'},
+  {section:'k8s-learning', cat:'Security', accent:'#B91C1C', title:'Pod Security Standards (PSA/PSP)'},
+  {section:'k8s-learning', cat:'Operations', accent:'#4CAF50', title:'Helm & Package Management'},
+  {section:'k8s-learning', cat:'Operations', accent:'#22C55E', title:'Cluster Autoscaling & HPA/VPA'},
+  {section:'k8s-learning', cat:'Operations', accent:'#10B981', title:'Upgrades & Cluster Lifecycle'},
+  {section:'k8s-learning', cat:'Operations', accent:'#84CC16', title:'Backup & Disaster Recovery'},
+  {section:'k8s-learning', cat:'Operations', accent:'#65A30D', title:'Multi-Cluster & Federation'},
+
+  // Observability Tooling
+  {section:'observability-tooling', cat:'Dynatrace', accent:'#1496E2', title:'Host/Node NotReady Alert Triage'},
+  {section:'observability-tooling', cat:'Dynatrace', accent:'#2A8FE8', title:'Service-Level Anomaly Detection (Davis AI)'},
+  {section:'observability-tooling', cat:'Dynatrace', accent:'#3B9DEE', title:'Problem-Based Alerting vs Custom Alerts'},
+  {section:'observability-tooling', cat:'Dynatrace', accent:'#4DA9F4', title:'Dynatrace Entity Model & Smartscape'},
+  {section:'observability-tooling', cat:'Dynatrace', accent:'#5FB5FA', title:'Management Zones & Tag-Based Filtering'},
+  {section:'observability-tooling', cat:'Prometheus', accent:'#E6522C', title:'PromQL Essentials for SREs'},
+  {section:'observability-tooling', cat:'Prometheus', accent:'#F25C30', title:'Recording Rules & Alerting Rules'},
+  {section:'observability-tooling', cat:'Prometheus', accent:'#FF6638', title:'Prometheus Federation & HA'},
+  {section:'observability-tooling', cat:'Prometheus', accent:'#FF7344', title:'Service Discovery & Scrape Configs'},
+  {section:'observability-tooling', cat:'Prometheus', accent:'#FF8050', title:'Thanos / Long-Term Storage'},
+  {section:'observability-tooling', cat:'Grafana', accent:'#F4A300', title:'Dashboard Design for On-Call'},
+  {section:'observability-tooling', cat:'Grafana', accent:'#FAB820', title:'Grafana Alerting & Contact Points'},
+  {section:'observability-tooling', cat:'Grafana', accent:'#FFC640', title:'Variables & Templating'},
+  {section:'observability-tooling', cat:'Grafana', accent:'#FFD460', title:'SLO Burn-Rate Dashboards'},
+  {section:'observability-tooling', cat:'Fluentd', accent:'#00B8A9', title:'Log Pipeline Architecture (Fluentd → OpenSearch)'},
+  {section:'observability-tooling', cat:'Fluentd', accent:'#0EC9B8', title:'Parser & Filter Config'},
+  {section:'observability-tooling', cat:'Fluentd', accent:'#1ADAC8', title:'Buffer Tuning & Backpressure'},
+  {section:'observability-tooling', cat:'Fluentd', accent:'#26EBDA', title:'Multi-Line Log Handling'},
+  {section:'observability-tooling', cat:'OpenSearch', accent:'#4CAF50', title:'Index Templates & ILM Policies'},
+  {section:'observability-tooling', cat:'OpenSearch', accent:'#5CBC5F', title:'OpenSearch Dashboards & KQL/Lucene Queries'},
+
+  // AKS & DB Operations
+  {section:'aks-db-operations', cat:'AKS Cluster Ops', accent:'#326CE5', title:'AKS Node Pool Scaling & Upgrades'},
+  {section:'aks-db-operations', cat:'AKS Cluster Ops', accent:'#2563EB', title:'AKS Node NotReady — Dynatrace Alert Triage'},
+  {section:'aks-db-operations', cat:'AKS Cluster Ops', accent:'#1D4ED8', title:'AKS CNI (Azure) vs Kubenet Troubleshooting'},
+  {section:'aks-db-operations', cat:'AKS Cluster Ops', accent:'#1E40AF', title:'AKS Upgrade Failures & PDB Blocks'},
+  {section:'aks-db-operations', cat:'AKS Networking', accent:'#7C4DFF', title:'Internal/External LoadBalancer Stuck Pending'},
+  {section:'aks-db-operations', cat:'AKS Networking', accent:'#8B5CF6', title:'Azure DNS Zones & ExternalDNS'},
+  {section:'aks-db-operations', cat:'AKS Networking', accent:'#9333EA', title:'Private AKS Cluster & Private Endpoints'},
+  {section:'aks-db-operations', cat:'AKS Networking', accent:'#A855F7', title:'AKS Egress / SNAT Port Exhaustion'},
+  {section:'aks-db-operations', cat:'Database Monitoring', accent:'#FF6B6B', title:'DB Connection Pool Exhaustion'},
+  {section:'aks-db-operations', cat:'Database Monitoring', accent:'#EF4444', title:'Slow Query Detection & Query Plans'},
+  {section:'aks-db-operations', cat:'Database Monitoring', accent:'#DC2626', title:'DB Replication Lag & HA Failover'},
+  {section:'aks-db-operations', cat:'Database Monitoring', accent:'#B91C1C', title:'DB Disk Space & Autovacuum / Log Growth'},
+  {section:'aks-db-operations', cat:'DB Metrics (Prometheus)', accent:'#E6522C', title:'Postgres/MySQL Exporter Metrics'},
+  {section:'aks-db-operations', cat:'DB Metrics (Prometheus)', accent:'#F25C30', title:'DB SLOs: Latency P99 & Error Rate'},
+  {section:'aks-db-operations', cat:'DB Metrics (Prometheus)', accent:'#FF6638', title:'Connection Saturation & Pool Sizing'},
+  {section:'aks-db-operations', cat:'AKS + DB Integration', accent:'#00B8A9', title:'Pod-to-DB Connectivity (DNS/Secret/NetPol)'},
+  {section:'aks-db-operations', cat:'AKS + DB Integration', accent:'#06B6D4', title:'Connection Storms on Pod Rollout'},
+  {section:'aks-db-operations', cat:'AKS + DB Integration', accent:'#0891B2', title:'DB Backup Verification & RPO/RTO Testing'},
+
+  // Types of Monitoring
+  {section:'types-of-monitoring', cat:'Infrastructure', accent:'#326CE5', title:'Host/Node Metrics (CPU/Mem/Disk/Net)'},
+  {section:'types-of-monitoring', cat:'Infrastructure', accent:'#4F46E5', title:'Container & Pod Resource Metrics'},
+  {section:'types-of-monitoring', cat:'Infrastructure', accent:'#6366F1', title:'Network Monitoring (Latency/Throughput/Drops)'},
+  {section:'types-of-monitoring', cat:'Infrastructure', accent:'#7C3AED', title:'Cloud Infrastructure (Azure/AWS/GCP) Metrics'},
+  {section:'types-of-monitoring', cat:'Application', accent:'#8B5CF6', title:'APM & Distributed Tracing'},
+  {section:'types-of-monitoring', cat:'Application', accent:'#A855F7', title:'Application Logs (Structured)'},
+  {section:'types-of-monitoring', cat:'Application', accent:'#06B6D4', title:'Real User Monitoring (RUM)'},
+  {section:'types-of-monitoring', cat:'Application', accent:'#0891B2', title:'Synthetic/Proactive Monitoring'},
+  {section:'types-of-monitoring', cat:'Business/SLI', accent:'#10B981', title:'SLO/SLI Dashboards & Burn Rates'},
+  {section:'types-of-monitoring', cat:'Business/SLI', accent:'#059669', title:'Business KPIs (Conversion/Revenue/Cart)'},
+  {section:'types-of-monitoring', cat:'Business/SLI', accent:'#047857', title:'User Experience Metrics (Apdex/CSAT)'},
+  {section:'types-of-monitoring', cat:'Business/SLI', accent:'#065F46', title:'Error Budget Tracking'},
+  {section:'types-of-monitoring', cat:'Security & Compliance', accent:'#F59E0B', title:'Audit Logs & Access Monitoring'},
+  {section:'types-of-monitoring', cat:'Security & Compliance', accent:'#D97706', title:'Vulnerability & Image Scanning Alerts'},
+  {section:'types-of-monitoring', cat:'Security & Compliance', accent:'#EF4444', title:'Anomaly Detection (Davis AI / ML-based)'},
+  {section:'types-of-monitoring', cat:'Security & Compliance', accent:'#DC2626', title:'Compliance Dashboards (PCI-DSS/GDPR)'},
+
+  // E-Commerce SRE Journey
+  {section:'ecommerce-sre-journey', cat:'Browse & Search', accent:'#326CE5', title:'User Journey: Browse → Search → PDP'},
+  {section:'ecommerce-sre-journey', cat:'Browse & Search', accent:'#4A6CF7', title:'Search Service Latency & OpenSearch Health'},
+  {section:'ecommerce-sre-journey', cat:'Browse & Search', accent:'#5B8DEF', title:'CDN & Frontend Performance (TTFB/LCP/CLS)'},
+  {section:'ecommerce-sre-journey', cat:'Browse & Search', accent:'#6B9BE8', title:'API Gateway Rate Limiting & 429 Storms'},
+  {section:'ecommerce-sre-journey', cat:'Cart & Checkout', accent:'#7C4DFF', title:'User Journey: Add to Cart → Checkout → Payment'},
+  {section:'ecommerce-sre-journey', cat:'Cart & Checkout', accent:'#8B5CF6', title:'Cart Service State (Redis/DB) & Session Affinity'},
+  {section:'ecommerce-sre-journey', cat:'Cart & Checkout', accent:'#9333EA', title:'Checkout Funnel Drop-off Detection'},
+  {section:'ecommerce-sre-journey', cat:'Cart & Checkout', accent:'#A855F7', title:'Payment Gateway Timeout & Retry Storms'},
+  {section:'ecommerce-sre-journey', cat:'Payment & Order', accent:'#FF6B6B', title:'User Journey: Payment → Order → Fulfillment'},
+  {section:'ecommerce-sre-journey', cat:'Payment & Order', accent:'#EF4444', title:'Payment Idempotency & Duplicate Charge Prevention'},
+  {section:'ecommerce-sre-journey', cat:'Payment & Order', accent:'#DC2626', title:'Order Service DB Write Contention / Lock Timeouts'},
+  {section:'ecommerce-sre-journey', cat:'Payment & Order', accent:'#B91C1C', title:'Async Order Processing (Kafka/Queue) Lag & DLQ'},
+  {section:'ecommerce-sre-journey', cat:'Fulfillment', accent:'#F4A300', title:'User Journey: Fulfillment → Shipping → Delivery'},
+  {section:'ecommerce-sre-journey', cat:'Fulfillment', accent:'#F59E0B', title:'Inventory Service Consistency (Oversell Prevention)'},
+  {section:'ecommerce-sre-journey', cat:'Fulfillment', accent:'#D97706', title:'Notification Service (Email/SMS/Push) Delivery Rates'},
+  {section:'ecommerce-sre-journey', cat:'Fulfillment', accent:'#B45309', title:'Warehouse/Logistics Integration API Health'},
+  {section:'ecommerce-sre-journey', cat:'Cross-Cutting SRE', accent:'#00B8A9', title:'Seasonal Traffic Spikes — Capacity & Autoscaling'},
+  {section:'ecommerce-sre-journey', cat:'Cross-Cutting SRE', accent:'#06B6D4', title:'Full-Stack Incident: "Checkout is Down" — Triage Flow'},
+  {section:'ecommerce-sre-journey', cat:'Cross-Cutting SRE', accent:'#10B981', title:'SLOs for E-Commerce: Cart P99 < 200ms, Checkout > 99.9%'},
+  {section:'ecommerce-sre-journey', cat:'Cross-Cutting SRE', accent:'#22C55E', title:'Postmortem Template: E-Commerce Outage (Blameless)'},
+
+  // AWS Certification Prep — Cloud Practitioner
+  {section:'aws-cert-hub', cat:'CLF: Cloud Concepts', accent:'#FF9900', title:'What is Cloud Computing?'},
+  {section:'aws-cert-hub', cat:'CLF: Cloud Concepts', accent:'#FFB84D', title:'AWS Global Infrastructure'},
+  {section:'aws-cert-hub', cat:'CLF: Cloud Concepts', accent:'#FFC266', title:'Well-Architected Framework'},
+  {section:'aws-cert-hub', cat:'CLF: Cloud Concepts', accent:'#E8941A', title:'Cloud Value Proposition & TCO'},
+  {section:'aws-cert-hub', cat:'CLF: Security', accent:'#FF6B35', title:'AWS Shared Responsibility Model'},
+  {section:'aws-cert-hub', cat:'CLF: Security', accent:'#E55A2B', title:'IAM Fundamentals'},
+  {section:'aws-cert-hub', cat:'CLF: Security', accent:'#D44A1B', title:'Security Services & Best Practices'},
+  {section:'aws-cert-hub', cat:'CLF: Security', accent:'#C03A0B', title:'Compliance & Data Protection'},
+  {section:'aws-cert-hub', cat:'CLF: Technology', accent:'#232F3E', title:'Compute Services Overview'},
+  {section:'aws-cert-hub', cat:'CLF: Technology', accent:'#3B4855', title:'Storage Services Overview'},
+  {section:'aws-cert-hub', cat:'CLF: Technology', accent:'#4A5764', title:'Networking Services Overview'},
+  {section:'aws-cert-hub', cat:'CLF: Technology', accent:'#5A6774', title:'Database Services Overview'},
+  {section:'aws-cert-hub', cat:'CLF: Technology', accent:'#6A7784', title:'Other Key Services — Quick Tour'},
+  {section:'aws-cert-hub', cat:'CLF: Billing', accent:'#2ECC71', title:'AWS Pricing Models'},
+  {section:'aws-cert-hub', cat:'CLF: Billing', accent:'#27AE60', title:'AWS Free Tier & Cost Management'},
+  {section:'aws-cert-hub', cat:'CLF: Billing', accent:'#229954', title:'AWS Support Plans & Resources'},
+  {section:'aws-cert-hub', cat:'CLF: Billing', accent:'#1E8449', title:'Exam Strategy & Study Resources'},
+
+  // AWS Certification Prep — SAA-C03
+  {section:'aws-cert-hub', cat:'SAA: Secure', accent:'#FF6B35', title:'VPC Security — SGs, NACLs, Private Subnets'},
+  {section:'aws-cert-hub', cat:'SAA: Secure', accent:'#E55A2B', title:'IAM Advanced — Roles, Policies, STS'},
+  {section:'aws-cert-hub', cat:'SAA: Secure', accent:'#D44A1B', title:'Data Encryption — KMS, S3, EBS, RDS'},
+  {section:'aws-cert-hub', cat:'SAA: Secure', accent:'#C03A0B', title:'Secrets Management & WAF'},
+  {section:'aws-cert-hub', cat:'SAA: Resilient', accent:'#326CE5', title:'Multi-AZ & Multi-Region Resilience'},
+  {section:'aws-cert-hub', cat:'SAA: Resilient', accent:'#4A6CF7', title:'Decoupling with SQS, SNS, Kinesis'},
+  {section:'aws-cert-hub', cat:'SAA: Resilient', accent:'#5B8DEF', title:'S3 Resilience & Lifecycle Policies'},
+  {section:'aws-cert-hub', cat:'SAA: Resilient', accent:'#6B9BE8', title:'RDS & Aurora High Availability'},
+  {section:'aws-cert-hub', cat:'SAA: Performant', accent:'#F4A300', title:'Compute Performance — EC2, Lambda, Containers'},
+  {section:'aws-cert-hub', cat:'SAA: Performant', accent:'#FAB820', title:'Storage Performance — S3, EBS, EFS, FSx'},
+  {section:'aws-cert-hub', cat:'SAA: Performant', accent:'#F59E0B', title:'Caching & Edge Performance'},
+  {section:'aws-cert-hub', cat:'SAA: Performant', accent:'#D97706', title:'Database Performance & Read Replicas'},
+  {section:'aws-cert-hub', cat:'SAA: Cost', accent:'#2ECC71', title:'EC2 Cost Optimization — RI, SP, Spot'},
+  {section:'aws-cert-hub', cat:'SAA: Cost', accent:'#27AE60', title:'Storage & Data Transfer Cost Optimization'},
+  {section:'aws-cert-hub', cat:'SAA: Cost', accent:'#229954', title:'Serverless & Managed Services Cost'},
+  {section:'aws-cert-hub', cat:'SAA: Cost', accent:'#1E8449', title:'Exam Strategy & Architecture Patterns'},
+
+  // DR Planning & Strategy
+  {section:'dr-planning-strategy', cat:'DR Fundamentals', accent:'#EF4444', title:'RTO, RPO & DR Strategy Tiers'},
+  {section:'dr-planning-strategy', cat:'DR Fundamentals', accent:'#DC2626', title:'AZ-Level vs Region-Level DR'},
+  {section:'dr-planning-strategy', cat:'DR Fundamentals', accent:'#B91C1C', title:'DR Planning Process — Assessment to Testing'},
+  {section:'dr-planning-strategy', cat:'EC2 DR Strategy', accent:'#FF9900', title:'EC2 DR — Multi-AZ with Auto Scaling'},
+  {section:'dr-planning-strategy', cat:'EC2 DR Strategy', accent:'#FFB84D', title:'EC2 DR — Cross-Region with AMI Copy'},
+  {section:'dr-planning-strategy', cat:'EC2 DR Strategy', accent:'#E8941A', title:'EC2 DR — EBS, EFS & Instance Store'},
+  {section:'dr-planning-strategy', cat:'ECS DR Strategy', accent:'#00B8A9', title:'ECS DR — Multi-AZ (AZ-Level)'},
+  {section:'dr-planning-strategy', cat:'ECS DR Strategy', accent:'#06B6D4', title:'ECS DR — Cross-Region (Region-Level)'},
+  {section:'dr-planning-strategy', cat:'ECS DR Strategy', accent:'#0891B2', title:'ECS DR Failover Flow — End to End'},
+  {section:'dr-planning-strategy', cat:'Database DR', accent:'#3B48CC', title:'RDS DR — Multi-AZ (AZ-Level)'},
+  {section:'dr-planning-strategy', cat:'Database DR', accent:'#4A5BD4', title:'RDS DR — Read Replicas (Region-Level)'},
+  {section:'dr-planning-strategy', cat:'Database DR', accent:'#5A6BE4', title:'Database DR — Backup Strategy & PITR'},
+  {section:'dr-planning-strategy', cat:'Failover & Automation', accent:'#7C4DFF', title:'Route 53 Failover Routing Policies'},
+  {section:'dr-planning-strategy', cat:'Failover & Automation', accent:'#8B5CF6', title:'Automated DR Failover with Lambda + Step Functions'},
+  {section:'dr-planning-strategy', cat:'Failover & Automation', accent:'#9333EA', title:'DR Testing, Runbooks & Common Pitfalls'},
+
+  // EC2 Cost Models
+  {section:'ec2-cost-models', cat:'Pricing Models', accent:'#2ECC71', title:'EC2 Pricing Models Overview'},
+  {section:'ec2-cost-models', cat:'Pricing Models', accent:'#27AE60', title:'Choosing the Right Pricing Model'},
+  {section:'ec2-cost-models', cat:'Reserved Instances', accent:'#FF9900', title:'Reserved Instances — Standard vs Convertible'},
+  {section:'ec2-cost-models', cat:'Reserved Instances', accent:'#FFB84D', title:'RI Strategy — When, How Much, What to Reserve'},
+  {section:'ec2-cost-models', cat:'Savings Plans', accent:'#326CE5', title:'Savings Plans — Compute vs EC2 Instance'},
+  {section:'ec2-cost-models', cat:'Savings Plans', accent:'#4A6CF7', title:'Savings Plans vs Reserved Instances — Decision'},
+  {section:'ec2-cost-models', cat:'Spot Instances', accent:'#F4A300', title:'Spot Instances — How They Work'},
+  {section:'ec2-cost-models', cat:'Spot Instances', accent:'#FAB820', title:'Spot Best Practices & Use Cases'},
+  {section:'ec2-cost-models', cat:'Cost Optimization', accent:'#7C4DFF', title:'Right-Sizing & Compute Optimizer'},
+  {section:'ec2-cost-models', cat:'Cost Optimization', accent:'#8B5CF6', title:'Cost Monitoring & Governance'},
+  {section:'ec2-cost-models', cat:'Cost Optimization', accent:'#9333EA', title:'EC2 vs Fargate vs Lambda — Cost Comparison'},
+  {section:'ec2-cost-models', cat:'Cost Optimization', accent:'#A855F7', title:'Cost Optimization Checklist & Common Mistakes'},
+];
+
+// ---------- Render Section Cards ----------
+const grid = document.getElementById('sectionGrid');
+grid.innerHTML = SECTIONS.map(s => `
+  <a class="sec-card" href="${s.id}.html" style="--accent:${s.accent}; --accent2:${s.accent2}">
+    <div class="icon"><svg viewBox="0 0 24 24">${ICONS[s.icon]}</svg></div>
+    <h3>${s.title}</h3>
+    <div class="desc">${s.desc}</div>
+    <div class="meta">
+      <span class="tag">${s.topics} topics</span>
+      <span class="tag">${s.pages} pages</span>
+    </div>
+  </a>
+`).join('');
+
+// ---------- Render Topic Sections ----------
+const topicSectionsEl = document.getElementById('topicSections');
+function renderTopics(filter) {
+  const filtered = filter
+    ? ALL_TOPICS.filter(t => t.title.toLowerCase().includes(filter.toLowerCase()) || t.cat.toLowerCase().includes(filter.toLowerCase()) || t.section.toLowerCase().includes(filter.toLowerCase()))
+    : ALL_TOPICS;
+
+  if (filtered.length === 0) {
+    topicSectionsEl.innerHTML = '';
+    document.getElementById('noResults').style.display = 'block';
+    return;
+  }
+  document.getElementById('noResults').style.display = 'none';
+
+  // Group by section
+  const grouped = {};
+  filtered.forEach(t => {
+    if (!grouped[t.section]) grouped[t.section] = [];
+    grouped[t.section].push(t);
+  });
+
+  topicSectionsEl.innerHTML = Object.entries(grouped).map(([sec, topics]) => {
+    const secInfo = SECTIONS.find(s => s.id === sec);
+    return `
+      <div class="topic-section">
+        <div class="sec-head">
+          <div class="dot" style="background:${secInfo.accent}"></div>
+          <h2>${secInfo.title}</h2>
+          <span class="count">${topics.length} topic${topics.length>1?'s':''}</span>
+        </div>
+        <div class="topic-grid">
+          ${topics.map((t, i) => `
+            <a class="topic-item" href="${sec}.html" style="--accent:${t.accent}">
+              <span class="num">${String(i+1).padStart(2,'0')}</span>
+              <span class="txt">${t.title}</span>
+              <span class="cat-badge">${t.cat}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+renderTopics('');
+
+// ---------- Search ----------
+document.getElementById('search').addEventListener('input', e => {
+  renderTopics(e.target.value.trim());
+});
+</script>
+</body>
+</html>
