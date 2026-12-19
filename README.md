@@ -1,2 +1,2 @@
-# complete_site_reliability_engineer_index
-This Index.html page will help you leverage the fundamentals and advanced concepts of cloud, operations and AI and SRE practices
+# sre_master_index.html
+This index.html page helps you build and apply both foundational and advanced concepts across cloud, operations, AI, and SRE practices.
